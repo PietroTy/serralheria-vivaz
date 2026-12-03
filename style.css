@@ -91,7 +91,7 @@ a { color: inherit; }
 .sub { color: var(--suave); margin: -6px 0 26px; }
 .faixa { overflow: hidden; padding: 6px 0 18px; touch-action: pan-y; cursor: grab; }
 .faixa:active { cursor: grabbing; }
-.faixa__trilho { display: flex; gap: 16px; width: max-content; will-change: transform; }
+.faixa__trilho { display: flex; gap: 16px; width: max-content; }
 .faixa__caixa { position: relative; }
 .faixa__seta { position: absolute; top: calc(50% - 6px); transform: translateY(-50%); z-index: 2; width: 54px; height: 54px; border-radius: 50%;
   border: 2px solid var(--azul); background: var(--branco); color: var(--azul); font-size: 32px; line-height: 1; cursor: pointer;

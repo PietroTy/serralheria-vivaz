@@ -20,56 +20,58 @@ const FOTOS = [
 ];
 
 // ---------- faixa infinita de trabalhos
-// A lista vai duas vezes no trilho e a posição dá a volta na largura de uma cópia, então nunca tem fim nem buraco.
-// Anda sozinha devagar; arrastar (dedo ou mouse) e as setas mexem nela; depois de mexer, ela espera um pouco e volta a andar.
+// Anda sozinha devagar. Pra ser infinita sem nunca dar salto grande (salto grande deixa trecho em branco em alguns
+// navegadores), a foto que sai inteira por um lado é levada pro outro lado da fila; o trilho só desloca até uma foto.
+// Arrastar (dedo ou mouse) e as setas mexem nela; a seta não para a faixa, o arraste segura 3 s.
 const faixa = document.getElementById('faixa');
 const trilho = document.getElementById('trilho');
-[0, 1].forEach(copia => FOTOS.forEach(([arq, alt], i) => {
+[0, 1].forEach(copia => FOTOS.forEach(([arq, alt], i) => {  // duas voltas da lista pra cobrir telas bem largas
   const b = document.createElement('button');
   b.className = 'faixa__item';
   b.setAttribute('aria-label', 'Ampliar: ' + alt);
   if (copia) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
-  b.innerHTML = `<img src="assets/img/${arq}.jpg" alt="${copia ? '' : alt}" loading="eager" draggable="false">`;
+  b.innerHTML = `<img src="assets/img/${arq}.jpg" alt="${copia ? '' : alt}" draggable="false">`;
   b.addEventListener('click', e => { if (arrastou) { e.preventDefault(); return; } abrir(i); });
   trilho.appendChild(b);
 }));
 
 const VELOCIDADE = calmo ? 0 : 35;  // px por segundo
-let pos = 0;                        // quanto o trilho andou pra esquerda
-let volta = 1;                      // largura de uma cópia da lista
+let pos = 0;                        // quanto o trilho tá deslocado pra esquerda (0 até uma foto)
 let parado = 0;                     // até quando fica parado (ms)
-let alvo = null;                    // animação das setas: { de, ate, t0 }
+let seta = null;                    // pulo das setas em andamento: { total, feito, t0 }
 let toque = null, arrastou = false, emCima = false;
 
-function medir() { volta = trilho.scrollWidth / 2 || 1; }
 function passo() { const it = trilho.firstElementChild; return it ? it.getBoundingClientRect().width + 16 : 300; }
 function segurar(ms) { parado = Math.max(parado, performance.now() + ms); }
 function desenhar() {
-  pos = ((pos % volta) + volta) % volta;
+  const p = passo();
+  while (pos >= p) { trilho.appendChild(trilho.firstElementChild); pos -= p; }
+  while (pos < 0) { trilho.insertBefore(trilho.lastElementChild, trilho.firstElementChild); pos += p; }
   trilho.style.transform = `translate3d(${-pos}px,0,0)`;
 }
 
-function seta(dir) {
-  alvo = { de: pos, ate: pos + dir * passo(), t0: performance.now() };
+function pular(dir) {  // cliques seguidos somam: o que faltava do pulo anterior entra no novo
+  const resto = seta ? seta.total - seta.feito : 0;
+  seta = { total: resto + dir * passo(), feito: 0, t0: performance.now() };
 }
-document.getElementById('voltar').addEventListener('click', () => seta(-1));
-document.getElementById('avancar').addEventListener('click', () => seta(1));
+document.getElementById('voltar').addEventListener('click', () => pular(-1));
+document.getElementById('avancar').addEventListener('click', () => pular(1));
 
 faixa.addEventListener('pointerdown', e => {
-  toque = { x: e.clientX, pos, id: e.pointerId };
+  toque = { x0: e.clientX, x: e.clientX, id: e.pointerId };
   arrastou = false;
-  alvo = null;
+  seta = null;
 });
 faixa.addEventListener('pointermove', e => {
   if (!toque || e.pointerId !== toque.id) return;
-  const dx = e.clientX - toque.x;
-  if (Math.abs(dx) > 6) { arrastou = true; faixa.setPointerCapture(e.pointerId); }
-  if (arrastou) { pos = toque.pos - dx; desenhar(); }
+  if (!arrastou && Math.abs(e.clientX - toque.x0) > 6) { arrastou = true; faixa.setPointerCapture(e.pointerId); }
+  if (arrastou) { pos -= e.clientX - toque.x; desenhar(); }
+  toque.x = e.clientX;
 });
 function soltar() {
   if (!toque) return;
   toque = null;
-  segurar(3000);
+  if (arrastou) segurar(3000);
   setTimeout(() => { arrastou = false; }, 0);
 }
 faixa.addEventListener('pointerup', soltar);
@@ -84,22 +86,20 @@ let antes = performance.now();
 function quadro(agora) {
   const dt = Math.min(0.05, (agora - antes) / 1000); // aba escondida não acumula salto
   antes = agora;
-  if (alvo) {
-    const k = Math.min(1, (agora - alvo.t0) / 450);
-    // a seta anda a partir de onde a faixa tá (ela não para de andar)
-    alvo.de += VELOCIDADE * dt; alvo.ate += VELOCIDADE * dt;
-    pos = alvo.de + (alvo.ate - alvo.de) * (1 - Math.pow(1 - k, 3));
-    if (k >= 1) alvo = null;
-    desenhar();
-  } else if (!toque && !emCima && agora > parado && lb.hidden) {
-    pos += VELOCIDADE * dt;
-    desenhar();
+  let mexeu = false;
+  if (!toque && !emCima && agora > parado && lb.hidden) { pos += VELOCIDADE * dt; mexeu = true; }
+  if (seta) {
+    const k = Math.min(1, (agora - seta.t0) / 450);
+    const agoraFeito = seta.total * (1 - Math.pow(1 - k, 3));
+    pos += agoraFeito - seta.feito;
+    seta.feito = agoraFeito;
+    if (k >= 1) seta = null;
+    mexeu = true;
   }
+  if (mexeu) desenhar();
   requestAnimationFrame(quadro);
 }
-medir();
-window.addEventListener('resize', () => { medir(); desenhar(); });
-window.addEventListener('load', medir);
+window.addEventListener('resize', desenhar);
 
 // ---------- lightbox
 const lb = document.getElementById('lightbox');
