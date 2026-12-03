@@ -29,7 +29,7 @@ const trilho = document.getElementById('trilho');
   b.className = 'faixa__item';
   b.setAttribute('aria-label', 'Ampliar: ' + alt);
   if (copia) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
-  b.innerHTML = `<img src="assets/img/${arq}.jpg" alt="${copia ? '' : alt}" loading="${copia ? 'lazy' : 'eager'}" draggable="false">`;
+  b.innerHTML = `<img src="assets/img/${arq}.jpg" alt="${copia ? '' : alt}" loading="eager" draggable="false">`;
   b.addEventListener('click', e => { if (arrastou) { e.preventDefault(); return; } abrir(i); });
   trilho.appendChild(b);
 }));
@@ -50,7 +50,6 @@ function desenhar() {
 }
 
 function seta(dir) {
-  segurar(5000);
   alvo = { de: pos, ate: pos + dir * passo(), t0: performance.now() };
 }
 document.getElementById('voltar').addEventListener('click', () => seta(-1));
@@ -87,6 +86,8 @@ function quadro(agora) {
   antes = agora;
   if (alvo) {
     const k = Math.min(1, (agora - alvo.t0) / 450);
+    // a seta anda a partir de onde a faixa tá (ela não para de andar)
+    alvo.de += VELOCIDADE * dt; alvo.ate += VELOCIDADE * dt;
     pos = alvo.de + (alvo.ate - alvo.de) * (1 - Math.pow(1 - k, 3));
     if (k >= 1) alvo = null;
     desenhar();
