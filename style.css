@@ -1,0 +1,180 @@
+/* Serralheria Vivaz: paleta e fontes da identidade visual (material/identidade) */
+:root {
+  --cinza: #1B1B1B;
+  --azul-dark: #061C62;
+  --azul: #0C3873;
+  --lima: #C1FF72;
+  --neve: #FDFAF5;
+  --branco: #FFFFFF;
+  --texto: #1B1B1B;
+  --suave: #5B6475;
+  --raio: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font: 400 17px/1.6 Inter, system-ui, sans-serif; color: var(--texto); background: var(--branco); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: Poppins, Inter, sans-serif; line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: clamp(28px, 4vw, 40px); color: var(--azul); }
+a { color: inherit; }
+
+/* botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px;
+  border-radius: 999px; border: 2px solid transparent; font: 600 16px Inter, sans-serif; text-decoration: none; cursor: pointer;
+  transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+.btn--lima { background: var(--lima); color: var(--cinza); }
+.btn--contorno { border-color: var(--branco); color: var(--branco); }
+.btn--azul { background: var(--azul); color: var(--branco); }
+.btn--linha { border-color: var(--azul); color: var(--azul); background: transparent; }
+.btn--peq { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(253, 250, 245, .96); backdrop-filter: blur(6px); border-bottom: 1px solid #e8e3da; }
+.topo__in { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 24px; }
+.topo__logo img { height: 34px; width: auto; }
+.topo__nav { display: flex; gap: 22px; margin-left: auto; }
+.topo__nav a { text-decoration: none; font-weight: 500; color: var(--azul); }
+.topo__nav a:hover { text-decoration: underline; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; color: var(--branco); padding: 110px 20px 150px; background: var(--azul-dark); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(assets/img/oficina-2.jpg) center / cover;
+  animation: zoom 24s ease-in-out infinite alternate; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(6, 28, 98, .94) 0%, rgba(12, 56, 115, .82) 50%, rgba(12, 56, 115, .40) 100%); }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+.hero { isolation: isolate; }
+.hero__in { max-width: 1180px; margin: 0 auto; }
+.hero h1 { font-size: clamp(38px, 6vw, 64px); max-width: 12ch; }
+.hero h1 span { color: var(--lima); }
+.hero__sub { font-size: clamp(18px, 2vw, 21px); max-width: 40ch; opacity: .95; margin: 0 0 32px; }
+.hero__btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.onda { position: absolute; left: 0; bottom: -1px; width: 100%; height: 70px; fill: var(--branco); }
+.selo { display: inline-block; font: 600 13px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--lima); margin: 0 0 12px; }
+.selo--azul { color: var(--azul); }
+
+/* seções */
+.secao { max-width: 1180px; margin: 0 auto; padding: 80px 20px; text-align: center; }
+.secao--neve { max-width: none; background: var(--neve); }
+.secao--neve > * { max-width: 1140px; margin-left: auto; margin-right: auto; }
+
+/* faixa de diferenciais */
+.diferenciais { background: var(--branco); padding: 0 20px; margin-top: -8px; }
+.diferenciais ul { max-width: 1180px; margin: 0 auto; list-style: none; padding: 26px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  border-bottom: 1px solid #eceff4; }
+.diferenciais li { display: flex; flex-direction: column; gap: 2px; padding-left: 16px; border-left: 4px solid var(--lima); }
+.diferenciais strong { font-family: Poppins, sans-serif; color: var(--azul); font-size: 17px; }
+.diferenciais span { color: var(--suave); font-size: 15px; }
+.card__frase { margin: -4px 0 10px; font-weight: 600; color: var(--cinza); }
+.sobre .btn { margin-top: 10px; }
+
+/* cards de serviço */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; text-align: left; }
+.card { background: var(--branco); border: 1px solid #e6e8ee; border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 6px 24px rgba(6, 28, 98, .07); }
+.card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.card__txt { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { font-size: 22px; color: var(--azul); }
+.card ul { margin: 0 0 20px; padding-left: 20px; color: var(--suave); flex: 1; }
+.card__btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.card__btns .btn { flex: 1; min-width: 130px; }
+
+/* como funciona */
+.passos { list-style: none; padding: 0; margin: 32px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.passos li { background: var(--branco); border: 2px solid var(--lima); border-radius: var(--raio); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; }
+.passos strong { font-family: Poppins, sans-serif; font-size: 19px; color: var(--azul); }
+.passos span { color: var(--suave); }
+
+/* faixa infinita de trabalhos: duas cópias da lista andando sem parar; para com o mouse em cima */
+.secao--larga { max-width: none; padding-left: 0; padding-right: 0; }
+.sub { color: var(--suave); margin: -6px 0 26px; }
+.faixa { overflow: hidden; padding: 6px 0 18px; }
+.faixa__trilho { display: flex; gap: 16px; width: max-content; animation: corre 60s linear infinite; }
+.faixa:hover .faixa__trilho, .faixa.parada .faixa__trilho { animation-play-state: paused; }
+@keyframes corre { to { transform: translateX(calc(-50% - 8px)); } }
+.faixa__item { flex: 0 0 clamp(230px, 24vw, 330px); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 18px; overflow: hidden;
+  background: #e9ecf2; cursor: zoom-in; position: relative; box-shadow: 0 8px 22px rgba(6, 28, 98, .12); }
+.faixa__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.faixa__item:hover img { transform: scale(1.06); }
+
+/* sobre */
+.sobre { display: grid; grid-template-columns: 1fr 1fr; background: var(--azul); color: var(--branco); }
+.sobre__txt { padding: 80px clamp(20px, 6vw, 90px); align-self: center; }
+.sobre h2 { color: var(--branco); }
+.sobre p { max-width: 48ch; opacity: .95; }
+.sobre__img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+
+/* chamada com formulário */
+.cta { background: var(--cinza); color: var(--branco); border-radius: 24px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr;
+  gap: 36px; text-align: left; align-items: center; }
+.cta h2 { color: var(--branco); }
+.cta p { opacity: .85; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 15px; }
+.form input, .form select, .form textarea { font: 400 16px Inter, sans-serif; padding: 12px 14px; border-radius: 10px; border: 2px solid transparent; background: var(--neve); color: var(--cinza); }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--lima); }
+.form .btn { margin-top: 6px; }
+
+/* instagram */
+.insta { background: var(--neve); padding: 64px 20px; }
+.insta__in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 36px; }
+.insta__icone { flex: 0 0 92px; height: 92px; fill: var(--azul); }
+.insta__txt { flex: 1; }
+.insta h2 { margin-bottom: .3em; }
+.insta .selo { color: var(--azul); }
+.insta__txt p:last-child { margin: 0; color: var(--suave); max-width: 56ch; }
+
+/* seções que surgem ao rolar (o script só liga isso se a pessoa não pediu menos movimento) */
+.surge { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.surge.surgiu { opacity: 1; transform: none; }
+
+/* rodapé / contato */
+.rodape { background: var(--azul-dark); color: var(--branco); padding: 64px 20px 24px; }
+.rodape__in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: .7fr 1fr 1.2fr; gap: 36px; align-items: start; }
+.rodape h2 { color: var(--branco); }
+.rodape__logo { width: 190px; height: auto; background: var(--neve); border-radius: 16px; padding: 18px 20px; }
+.contatos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.contatos a { text-decoration: none; opacity: .92; }
+.contatos a:hover { color: var(--lima); opacity: 1; }
+.mapa { width: 100%; height: 240px; border: 0; border-radius: var(--raio); }
+.rodape__fim { max-width: 1180px; margin: 40px auto 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: 14px; opacity: .7; }
+
+/* botão flutuante do WhatsApp */
+.zap { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; background: #25D366;
+  display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.zap svg { width: 34px; height: 34px; fill: #fff; }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(10, 12, 20, .92); display: grid; place-items: center; padding: 20px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(92vw, 1100px); max-height: 86vh; border-radius: 10px; }
+.lightbox button { position: absolute; background: rgba(255, 255, 255, .12); color: #fff; border: 0; border-radius: 50%; width: 52px; height: 52px;
+  font-size: 34px; line-height: 1; cursor: pointer; }
+.lightbox__x { top: 16px; right: 16px; }
+.lightbox__seta--esq { left: 12px; }
+.lightbox__seta--dir { right: 12px; }
+
+/* celular */
+@media (max-width: 860px) {
+  .topo__nav { display: none; }
+  .topo__in .btn { margin-left: auto; }
+  .hero { padding: 70px 20px 120px; }
+  .cards, .passos, .cta, .rodape__in { grid-template-columns: 1fr; }
+  .diferenciais ul { grid-template-columns: 1fr 1fr; }
+  .insta__in { flex-direction: column; text-align: center; gap: 18px; }
+  .insta__icone { flex-basis: 64px; height: 64px; }
+  .faixa__item { flex-basis: 70vw; }
+  .sobre { grid-template-columns: 1fr; }
+  .sobre__img { min-height: 260px; }
+  .secao { padding: 60px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .faixa__item img { transition: none; }
+  .hero::before { animation: none; }
+  .faixa { overflow-x: auto; }
+  .faixa__trilho { animation: none; }
+}
