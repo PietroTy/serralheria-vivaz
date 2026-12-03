@@ -169,6 +169,7 @@ a { color: inherit; }
   .hero { padding: 70px 20px 120px; }
   .cards, .passos, .cta, .rodape__in { grid-template-columns: 1fr; }
   .diferenciais ul { grid-template-columns: 1fr 1fr; }
+  .diferenciais li:nth-child(n+3) { display: none; } /* no celular só material e preço */
   .insta__in { flex-direction: column; text-align: center; gap: 18px; }
   .insta__icone { flex-basis: 64px; height: 64px; }
   .faixa__item { flex-basis: 260px; }
