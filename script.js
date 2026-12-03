@@ -19,7 +19,9 @@ const FOTOS = [
   ['portao-5', 'Portão preto em obra'],
 ];
 
-// ---------- faixa infinita: a lista vai duas vezes e a animação do CSS anda metade, emendando o fim no começo
+// ---------- faixa infinita de trabalhos
+// A lista vai duas vezes no trilho e a posição dá a volta na largura de uma cópia, então nunca tem fim nem buraco.
+// Anda sozinha devagar; arrastar (dedo ou mouse) e as setas mexem nela; depois de mexer, ela espera um pouco e volta a andar.
 const faixa = document.getElementById('faixa');
 const trilho = document.getElementById('trilho');
 [0, 1].forEach(copia => FOTOS.forEach(([arq, alt], i) => {
@@ -27,10 +29,76 @@ const trilho = document.getElementById('trilho');
   b.className = 'faixa__item';
   b.setAttribute('aria-label', 'Ampliar: ' + alt);
   if (copia) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
-  b.innerHTML = `<img src="assets/img/${arq}.jpg" alt="${copia ? '' : alt}" loading="lazy" draggable="false">`;
-  b.addEventListener('click', () => abrir(i));
+  b.innerHTML = `<img src="assets/img/${arq}.jpg" alt="${copia ? '' : alt}" loading="${copia ? 'lazy' : 'eager'}" draggable="false">`;
+  b.addEventListener('click', e => { if (arrastou) { e.preventDefault(); return; } abrir(i); });
   trilho.appendChild(b);
 }));
+
+const VELOCIDADE = calmo ? 0 : 35;  // px por segundo
+let pos = 0;                        // quanto o trilho andou pra esquerda
+let volta = 1;                      // largura de uma cópia da lista
+let parado = 0;                     // até quando fica parado (ms)
+let alvo = null;                    // animação das setas: { de, ate, t0 }
+let toque = null, arrastou = false, emCima = false;
+
+function medir() { volta = trilho.scrollWidth / 2 || 1; }
+function passo() { const it = trilho.firstElementChild; return it ? it.getBoundingClientRect().width + 16 : 300; }
+function segurar(ms) { parado = Math.max(parado, performance.now() + ms); }
+function desenhar() {
+  pos = ((pos % volta) + volta) % volta;
+  trilho.style.transform = `translate3d(${-pos}px,0,0)`;
+}
+
+function seta(dir) {
+  segurar(5000);
+  alvo = { de: pos, ate: pos + dir * passo(), t0: performance.now() };
+}
+document.getElementById('voltar').addEventListener('click', () => seta(-1));
+document.getElementById('avancar').addEventListener('click', () => seta(1));
+
+faixa.addEventListener('pointerdown', e => {
+  toque = { x: e.clientX, pos, id: e.pointerId };
+  arrastou = false;
+  alvo = null;
+});
+faixa.addEventListener('pointermove', e => {
+  if (!toque || e.pointerId !== toque.id) return;
+  const dx = e.clientX - toque.x;
+  if (Math.abs(dx) > 6) { arrastou = true; faixa.setPointerCapture(e.pointerId); }
+  if (arrastou) { pos = toque.pos - dx; desenhar(); }
+});
+function soltar() {
+  if (!toque) return;
+  toque = null;
+  segurar(3000);
+  setTimeout(() => { arrastou = false; }, 0);
+}
+faixa.addEventListener('pointerup', soltar);
+faixa.addEventListener('pointercancel', soltar);
+// no computador, o mouse em cima segura a faixa pra pessoa olhar
+if (window.matchMedia('(hover: hover)').matches) {
+  faixa.addEventListener('mouseenter', () => { emCima = true; });
+  faixa.addEventListener('mouseleave', () => { emCima = false; segurar(800); });
+}
+
+let antes = performance.now();
+function quadro(agora) {
+  const dt = Math.min(0.05, (agora - antes) / 1000); // aba escondida não acumula salto
+  antes = agora;
+  if (alvo) {
+    const k = Math.min(1, (agora - alvo.t0) / 450);
+    pos = alvo.de + (alvo.ate - alvo.de) * (1 - Math.pow(1 - k, 3));
+    if (k >= 1) alvo = null;
+    desenhar();
+  } else if (!toque && !emCima && agora > parado && lb.hidden) {
+    pos += VELOCIDADE * dt;
+    desenhar();
+  }
+  requestAnimationFrame(quadro);
+}
+medir();
+window.addEventListener('resize', () => { medir(); desenhar(); });
+window.addEventListener('load', medir);
 
 // ---------- lightbox
 const lb = document.getElementById('lightbox');
@@ -42,9 +110,8 @@ function abrir(i) {
   lbImg.src = `assets/img/${arq}.jpg`;
   lbImg.alt = alt;
   lb.hidden = false;
-  faixa.classList.add('parada');
 }
-function fechar() { lb.hidden = true; faixa.classList.remove('parada'); }
+function fechar() { lb.hidden = true; }
 lb.querySelector('.lightbox__x').onclick = fechar;
 lb.querySelector('.lightbox__seta--esq').onclick = e => { e.stopPropagation(); abrir(idx - 1); };
 lb.querySelector('.lightbox__seta--dir').onclick = e => { e.stopPropagation(); abrir(idx + 1); };
@@ -91,3 +158,5 @@ document.getElementById('form').addEventListener('submit', e => {
   if (msg) linhas.push(msg);
   window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(linhas.join('\n'))}`, '_blank', 'noopener');
 });
+
+requestAnimationFrame(quadro);

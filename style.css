@@ -41,11 +41,9 @@ a { color: inherit; }
 
 /* hero */
 .hero { position: relative; overflow: hidden; color: var(--branco); padding: 110px 20px 150px; background: var(--azul-dark); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(assets/img/oficina-2.jpg) center / cover;
-  animation: zoom 24s ease-in-out infinite alternate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(assets/img/oficina-2.jpg) center / cover; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(6, 28, 98, .94) 0%, rgba(12, 56, 115, .82) 50%, rgba(12, 56, 115, .40) 100%); }
-@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
 .hero { isolation: isolate; }
 .hero__in { max-width: 1180px; margin: 0 auto; }
 .hero h1 { font-size: clamp(38px, 6vw, 64px); max-width: 12ch; }
@@ -91,13 +89,17 @@ a { color: inherit; }
 /* faixa infinita de trabalhos: duas cópias da lista andando sem parar; para com o mouse em cima */
 .secao--larga { max-width: none; padding-left: 0; padding-right: 0; }
 .sub { color: var(--suave); margin: -6px 0 26px; }
-.faixa { overflow: hidden; padding: 6px 0 18px; }
-.faixa__trilho { display: flex; gap: 16px; width: max-content; animation: corre 60s linear infinite; }
-.faixa:hover .faixa__trilho, .faixa.parada .faixa__trilho { animation-play-state: paused; }
-@keyframes corre { to { transform: translateX(calc(-50% - 8px)); } }
+.faixa { overflow: hidden; padding: 6px 0 18px; touch-action: pan-y; cursor: grab; }
+.faixa:active { cursor: grabbing; }
+.faixa__trilho { display: flex; gap: 16px; width: max-content; will-change: transform; }
+.faixa__setas { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+.faixa__seta { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--azul); background: var(--branco); color: var(--azul);
+  font-size: 32px; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
+.faixa__seta:hover { background: var(--azul); color: var(--branco); }
+.faixa__seta:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
 .faixa__item { flex: 0 0 clamp(230px, 24vw, 330px); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 18px; overflow: hidden;
   background: #e9ecf2; cursor: zoom-in; position: relative; box-shadow: 0 8px 22px rgba(6, 28, 98, .12); }
-.faixa__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.faixa__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; pointer-events: none; user-select: none; }
 .faixa__item:hover img { transform: scale(1.06); }
 
 /* sobre */
@@ -166,7 +168,7 @@ a { color: inherit; }
   .diferenciais ul { grid-template-columns: 1fr 1fr; }
   .insta__in { flex-direction: column; text-align: center; gap: 18px; }
   .insta__icone { flex-basis: 64px; height: 64px; }
-  .faixa__item { flex-basis: 70vw; }
+  .faixa__item { flex-basis: 260px; }
   .sobre { grid-template-columns: 1fr; }
   .sobre__img { min-height: 260px; }
   .secao { padding: 60px 18px; }
@@ -174,7 +176,4 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .faixa__item img { transition: none; }
-  .hero::before { animation: none; }
-  .faixa { overflow-x: auto; }
-  .faixa__trilho { animation: none; }
 }
