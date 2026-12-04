@@ -59,32 +59,36 @@ a { color: inherit; }
 .secao--neve { max-width: none; background: var(--neve); }
 .secao--neve > * { max-width: 1140px; margin-left: auto; margin-right: auto; }
 
-/* faixa de diferenciais */
-.diferenciais { background: var(--branco); padding: 0 20px; margin-top: -8px; }
-.diferenciais ul { max-width: 1180px; margin: 0 auto; list-style: none; padding: 26px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
-  border-bottom: 1px solid #eceff4; }
-.diferenciais li { display: flex; flex-direction: column; gap: 2px; padding-left: 16px; border-left: 4px solid var(--lima); }
-.diferenciais strong { font-family: Poppins, sans-serif; color: var(--azul); font-size: 17px; }
-.diferenciais span { color: var(--suave); font-size: 15px; }
 .card__frase { margin: -4px 0 10px; font-weight: 600; color: var(--cinza); }
-.sobre .btn { margin-top: 10px; }
-
 /* cards de serviço */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; text-align: left; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; text-align: left; align-items: start; }
 .card { background: var(--branco); border: 1px solid #e6e8ee; border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 6px 24px rgba(6, 28, 98, .07); }
 .card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 .card__txt { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-.card h3 { font-size: 22px; color: var(--azul); }
-.card ul { margin: 0 0 20px; padding-left: 20px; color: var(--suave); flex: 1; }
+.card h3 { font-size: 22px; color: var(--azul); display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card h3::after { content: "+"; font: 600 26px Inter, sans-serif; color: var(--azul); transition: transform .3s; }
+.card { cursor: pointer; transition: box-shadow .3s, transform .3s; }
+.card__det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.card__det > div { overflow: hidden; }
+.card.aberto .card__det { grid-template-rows: 1fr; }
+.card.aberto h3::after { transform: rotate(45deg); }
+@media (hover: hover) {
+  .card:hover .card__det { grid-template-rows: 1fr; }
+  .card:hover h3::after { transform: rotate(45deg); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(6, 28, 98, .14); }
+}
+.card ul { margin: 0 0 18px; padding-left: 20px; color: var(--suave); }
 .card__btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .card__btns .btn { flex: 1; min-width: 130px; }
 
 /* como funciona */
 .passos { list-style: none; padding: 0; margin: 32px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.passos li { background: var(--branco); border: 2px solid var(--lima); border-radius: var(--raio); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; }
-.passos strong { font-family: Poppins, sans-serif; font-size: 19px; color: var(--azul); }
-.passos span { color: var(--suave); }
+.passos li { background: rgba(255, 255, 255, .06); border: 2px solid var(--lima); border-radius: var(--raio); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; }
+.passos strong { font-family: Poppins, sans-serif; font-size: 19px; color: var(--lima); }
+.passos span { color: rgba(255, 255, 255, .88); }
+#como { background: var(--azul); }
+#como h2 { color: var(--branco); }
 
 /* faixa infinita de trabalhos: duas cópias da lista andando sem parar; para com o mouse em cima */
 .secao--larga { max-width: none; padding-left: 0; padding-right: 0; }
@@ -105,12 +109,13 @@ a { color: inherit; }
 .faixa__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; pointer-events: none; user-select: none; }
 .faixa__item:hover img { transform: scale(1.06); }
 
-/* sobre */
-.sobre { display: grid; grid-template-columns: 1fr 1fr; background: var(--azul); color: var(--branco); }
-.sobre__txt { padding: 80px clamp(20px, 6vw, 90px); align-self: center; }
+/* sobre: compacto, foto ao lado do texto */
+.sobre { background: var(--azul); color: var(--branco); padding: 64px 20px; }
+.sobre__in { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
 .sobre h2 { color: var(--branco); }
-.sobre p { max-width: 48ch; opacity: .95; }
-.sobre__img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+.sobre p { max-width: 52ch; opacity: .95; }
+.sobre__img { width: 100%; aspect-ratio: 4 / 5; max-height: 380px; object-fit: cover; object-position: 60% 30%; border-radius: 18px; }
+.sobre .btn { margin-top: 10px; }
 
 /* chamada com formulário */
 .cta { background: var(--cinza); color: var(--branco); border-radius: 24px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr;
@@ -140,7 +145,7 @@ a { color: inherit; }
 .rodape { background: var(--azul-dark); color: var(--branco); padding: 64px 20px 24px; }
 .rodape__in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: .7fr 1fr 1.2fr; gap: 36px; align-items: start; }
 .rodape h2 { color: var(--branco); }
-.rodape__logo { width: 190px; height: auto; background: var(--neve); border-radius: 16px; padding: 18px 20px; }
+.rodape__logo { width: 170px; height: auto; }
 .contatos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .contatos a { text-decoration: none; opacity: .92; }
 .contatos a:hover { color: var(--lima); opacity: 1; }
@@ -165,17 +170,19 @@ a { color: inherit; }
 /* celular */
 @media (max-width: 860px) {
   .topo__nav { display: none; }
-  .topo__in .btn { margin-left: auto; }
+  .topo__in { padding: 8px 16px; }
+  .topo__logo img { height: 24px; }
+  .topo__in .btn { margin-left: auto; min-height: 34px; padding: 6px 14px; font-size: 14px; }
   .hero { padding: 70px 20px 120px; }
   .cards, .passos, .cta, .rodape__in { grid-template-columns: 1fr; }
-  .diferenciais ul { grid-template-columns: 1fr 1fr; }
-  .diferenciais li:nth-child(n+3) { display: none; } /* no celular só material e preço */
   .insta__in { flex-direction: column; text-align: center; gap: 18px; }
   .insta__icone { flex-basis: 64px; height: 64px; }
   .faixa__item { flex-basis: 260px; }
   .faixa__seta { display: none; }
-  .sobre { grid-template-columns: 1fr; }
-  .sobre__img { min-height: 260px; }
+  .sobre { padding: 48px 18px; }
+  .sobre__in { grid-template-columns: 1fr 34%; gap: 18px; align-items: start; }
+  .sobre__img { aspect-ratio: 3 / 4; max-height: 220px; border-radius: 14px; margin-top: 30px; }
+  .sobre p { font-size: 15px; }
   .secao { padding: 60px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {

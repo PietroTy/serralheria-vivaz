@@ -138,6 +138,15 @@ document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click',
   abrir(FOTOS.findIndex(([arq]) => arq === b.dataset.ver));
 }));
 
+// ---------- cards de serviço: no computador abrem com o mouse em cima (CSS); no toque, abrem e fecham com um toque
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', e => {
+  if (e.target.closest('a, button')) return;
+  if (window.matchMedia('(hover: hover)').matches) return;
+  const abrir = !c.classList.contains('aberto');
+  document.querySelectorAll('.card.aberto').forEach(o => o.classList.remove('aberto'));
+  if (abrir) c.classList.add('aberto');
+}));
+
 // ---------- seções que surgem ao rolar
 const secoes = document.querySelectorAll('[data-surge]');
 if (!calmo && 'IntersectionObserver' in window) {
