@@ -105,23 +105,25 @@ window.addEventListener('resize', desenhar);
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
 let idx = 0;
-function abrir(i) {
-  idx = (i + FOTOS.length) % FOTOS.length;
-  const [arq, alt] = FOTOS[idx];
+let lista = FOTOS; // fotos que as setas percorrem: todas (faixa) ou só as de um serviço (botão "Ver projetos")
+function abrir(i, fotos = FOTOS) {
+  lista = fotos;
+  idx = (i + lista.length) % lista.length;
+  const [arq, alt] = lista[idx];
   lbImg.src = `assets/img/${arq}.jpg`;
   lbImg.alt = alt;
   lb.hidden = false;
 }
 function fechar() { lb.hidden = true; }
 lb.querySelector('.lightbox__x').onclick = fechar;
-lb.querySelector('.lightbox__seta--esq').onclick = e => { e.stopPropagation(); abrir(idx - 1); };
-lb.querySelector('.lightbox__seta--dir').onclick = e => { e.stopPropagation(); abrir(idx + 1); };
+lb.querySelector('.lightbox__seta--esq').onclick = e => { e.stopPropagation(); abrir(idx - 1, lista); };
+lb.querySelector('.lightbox__seta--dir').onclick = e => { e.stopPropagation(); abrir(idx + 1, lista); };
 lb.addEventListener('click', e => { if (e.target === lb) fechar(); });
 document.addEventListener('keydown', e => {
   if (lb.hidden) return;
   if (e.key === 'Escape') fechar();
-  if (e.key === 'ArrowLeft') abrir(idx - 1);
-  if (e.key === 'ArrowRight') abrir(idx + 1);
+  if (e.key === 'ArrowLeft') abrir(idx - 1, lista);
+  if (e.key === 'ArrowRight') abrir(idx + 1, lista);
 });
 // deslizar o dedo na foto ampliada troca de foto
 let toqueX = null;
@@ -129,13 +131,20 @@ lb.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { pas
 lb.addEventListener('touchend', e => {
   if (toqueX === null) return;
   const dx = e.changedTouches[0].clientX - toqueX;
-  if (Math.abs(dx) > 40) abrir(idx + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 40) abrir(idx + (dx < 0 ? 1 : -1), lista);
   toqueX = null;
 });
 
-// "Ver fotos" dos cards abre a foto daquele serviço em tela cheia
+// "Ver projetos" dos cards abre em tela cheia só as fotos daquele serviço (pelo começo do nome: portao-, movel-, estrutura-)
 document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => {
-  abrir(FOTOS.findIndex(([arq]) => arq === b.dataset.ver));
+  abrir(0, FOTOS.filter(([arq]) => arq.startsWith(b.dataset.ver + '-')));
+}));
+
+// "Fazer orçamento" dos cards desce pro formulário já com o serviço escolhido
+document.querySelectorAll('[data-servico]').forEach(a => a.addEventListener('click', () => {
+  const f = document.getElementById('form');
+  f.servico.value = a.dataset.servico;
+  setTimeout(() => f.nome.focus({ preventScroll: true }), 600);
 }));
 
 // ---------- cards de serviço: no computador abrem com o mouse em cima (CSS); no toque, abrem e fecham com um toque
