@@ -31,8 +31,15 @@
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn--lima btn--peq" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento</a>
+    <a class="btn btn--lima btn--peq topo__orc" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento</a>
+    <button class="topo__menu" id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span><span></span></button>
   </div>
+  <nav class="gaveta" id="gaveta" aria-label="Menu do celular" hidden>
+    <a href="#servicos">Serviços</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
 </header>
 
 <main>
@@ -41,11 +48,16 @@
   <div class="hero__in">
     <p class="selo">Serralheria em São Paulo</p>
     <h1>Conheça a <span>Vivaz</span></h1>
-    <p class="hero__sub">Portões, móveis industriais e estruturas metálicas sob medida, com material de qualidade, acabamento caprichado e preço justo.</p>
+    <p class="hero__lema">Do <em>projeto</em> à <em>instalação</em>, tudo com a gente</p>
+    <p class="hero__sub">Portões, móveis industriais e estruturas metálicas sob medida, com acabamento caprichado e preço justo.</p>
     <div class="hero__btns">
-      <a class="btn btn--lima" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero meu orçamento</a>
-      <a class="btn btn--contorno" href="#trabalhos">Ver trabalhos</a>
+      <a class="btn btn--lima" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento</a>
+      <a class="btn btn--contorno" href="#trabalhos">Nossos projetos</a>
     </div>
+    <ul class="selos">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>Compra com garantia</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>Atendimento personalizado</li>
+    </ul>
   </div>
   <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C360,100 1080,-20 1440,40 L1440,90 L0,90 Z"/></svg>
 </section>
@@ -53,12 +65,12 @@
 <section class="secao" id="servicos" data-surge>
   <p class="selo selo--azul">O que fazemos</p>
   <h2>Nossos serviços</h2>
-  <p class="sub">Do portão da garagem à mesa da sala: se é de ferro, a gente faz.</p>
+  <p class="sub">Do portão da garagem aos móveis industriais, desenvolvemos projetos sob medida para você!</p>
   <div class="cards">
     <article class="card">
       <img src="assets/img/portao-3.jpg" alt="Portão de garagem preto com detalhe vazado" loading="lazy">
       <div class="card__txt">
-        <h3>Portões</h3>
+        <h3>Portões<span class="card__mais">Saiba mais</span></h3>
         <div class="card__det"><div>
         <p class="card__frase">Segurança e beleza logo na entrada.</p>
         <ul>
@@ -68,15 +80,15 @@
         </ul>
         </div></div>
         <div class="card__btns">
-          <button class="btn btn--azul" data-ver="portao-3">Ver fotos</button>
-          <a class="btn btn--linha" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20port%C3%A3o." target="_blank" rel="noopener">Orçamento</a>
+          <button class="btn btn--azul" data-ver="portao-3">Ver projetos</button>
+          <a class="btn btn--linha" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20port%C3%A3o." target="_blank" rel="noopener">Fazer orçamento</a>
         </div>
       </div>
     </article>
     <article class="card">
       <img src="assets/img/movel-1.jpg" alt="Mesas de centro redondas com tampo de madeira e base de ferro" loading="lazy">
       <div class="card__txt">
-        <h3>Móveis industriais</h3>
+        <h3>Móveis industriais<span class="card__mais">Saiba mais</span></h3>
         <div class="card__det"><div>
         <p class="card__frase">Estilo industrial com a cara da sua casa.</p>
         <ul>
@@ -86,15 +98,15 @@
         </ul>
         </div></div>
         <div class="card__btns">
-          <button class="btn btn--azul" data-ver="movel-1">Ver fotos</button>
-          <a class="btn btn--linha" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20m%C3%B3vel%20industrial." target="_blank" rel="noopener">Orçamento</a>
+          <button class="btn btn--azul" data-ver="movel-1">Ver projetos</button>
+          <a class="btn btn--linha" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20m%C3%B3vel%20industrial." target="_blank" rel="noopener">Fazer orçamento</a>
         </div>
       </div>
     </article>
     <article class="card">
       <img src="assets/img/estrutura-1.jpg" alt="Estrutura metálica montada sobre base de madeira" loading="lazy">
       <div class="card__txt">
-        <h3>Estruturas metálicas</h3>
+        <h3>Estruturas metálicas<span class="card__mais">Saiba mais</span></h3>
         <div class="card__det"><div>
         <p class="card__frase">A base firme pra sua obra sair do papel.</p>
         <ul>
@@ -104,8 +116,8 @@
         </ul>
         </div></div>
         <div class="card__btns">
-          <button class="btn btn--azul" data-ver="estrutura-1">Ver fotos</button>
-          <a class="btn btn--linha" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20estrutura%20met%C3%A1lica." target="_blank" rel="noopener">Orçamento</a>
+          <button class="btn btn--azul" data-ver="estrutura-1">Ver projetos</button>
+          <a class="btn btn--linha" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20estrutura%20met%C3%A1lica." target="_blank" rel="noopener">Fazer orçamento</a>
         </div>
       </div>
     </article>
@@ -115,9 +127,9 @@
 <section class="secao secao--neve" id="como" data-surge>
   <h2>Simples do começo ao fim</h2>
   <ol class="passos">
-    <li><strong>1. Chama a gente no WhatsApp</strong><span>Conta o que você precisa. Se puder, manda uma foto e as medidas do lugar.</span></li>
-    <li><strong>2. Recebe o orçamento</strong><span>Valor e prazo claros, sem compromisso. Você só fecha se gostar.</span></li>
-    <li><strong>3. A gente faz e instala</strong><span>Sua peça sai da oficina sob medida e chega pronta pra usar.</span></li>
+    <li><b class="passos__n" aria-hidden="true">1</b><strong>Fale com a gente</strong><span>Conte o que você precisa. Se possível, envie fotos e medidas pelo WhatsApp.</span></li>
+    <li><b class="passos__n" aria-hidden="true">2</b><strong>Receba seu orçamento</strong><span>Apresentamos valores e prazos com transparência, sem compromisso.</span></li>
+    <li><b class="passos__n" aria-hidden="true">3</b><strong>Produzimos e instalamos</strong><span>Fabricamos para você e entregamos pronto em sua residência.</span></li>
   </ol>
 </section>
 
@@ -141,7 +153,7 @@
     <h2>Sobre a Vivaz</h2>
     <p>Somos uma serralheria de São Paulo que trabalha o ferro do jeito certo: material de qualidade, solda bem feita e acabamento caprichado em cada detalhe.</p>
     <p>Todo projeto começa com uma boa conversa. A gente entende o seu espaço e o seu estilo, combina preço justo e prazo, e só entrega quando fica do jeito que você imaginou.</p>
-    <a class="btn btn--lima" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar com a Vivaz</a>
+    <a class="btn btn--lima" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Fale conosco</a>
   </div>
   <img class="sobre__img" src="assets/img/oficina-1.jpg" alt="Serralheiro cortando metal na oficina" loading="lazy">
   </div>
@@ -151,7 +163,7 @@
   <div class="cta">
     <div class="cta__txt">
       <h2>Tem um projeto em mente?</h2>
-      <p>Conta pra gente o que você precisa. Em poucos segundos a mensagem abre pronta no nosso WhatsApp, e o orçamento é sem compromisso.</p>
+      <p>Fale conosco agora e agende. Em poucos segundos a mensagem abre pronta no nosso WhatsApp, facilitando assim seu atendimento.</p>
     </div>
     <form class="form" id="form">
       <label>Seu nome<input name="nome" required autocomplete="name"></label>
@@ -175,9 +187,9 @@
     <div class="insta__txt">
       <p class="selo">Conheça nosso Instagram</p>
       <h2>@serralheriavivaz</h2>
-      <p>Os projetos mais novos aparecem primeiro lá: fotos, vídeos da oficina e o antes e depois de cada trabalho.</p>
+      <p>Projetos, bastidores da oficina e resultados reais. Veja de perto o nosso trabalho.</p>
     </div>
-    <a class="btn btn--lima" href="https://www.instagram.com/serralheriavivaz" target="_blank" rel="noopener">Seguir no Instagram</a>
+    <a class="btn btn--lima" href="https://www.instagram.com/serralheriavivaz" target="_blank" rel="noopener">Conhecer nosso Instagram</a>
   </div>
 </section>
 
@@ -191,19 +203,23 @@
     <div>
       <h2>Contato</h2>
       <ul class="contatos">
-        <li><a href="https://wa.me/5511966474905" target="_blank" rel="noopener">WhatsApp: (11) 96647-4905</a></li>
-        <li><a href="https://www.instagram.com/serralheriavivaz" target="_blank" rel="noopener">Instagram: @serralheriavivaz</a></li>
-        <li><a href="mailto:serralheriavivaz@gmail.com">E-mail: serralheriavivaz@gmail.com</a></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&query=Avenida+Engenheiro+Queir%C3%B3s+Teles%2C+214%2C+S%C3%A3o+Paulo%2C+05399-030" target="_blank" rel="noopener">Av. Engenheiro Queirós Teles, 214<br>São Paulo, SP, CEP 05399-030</a></li>
+        <li><a href="https://wa.me/5511966474905" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg><span>WhatsApp: (11) 96647-4905</span></a></li>
+        <li><a href="https://www.instagram.com/serralheriavivaz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM16 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V8a6 6 0 0 0-6-6zm4 14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4z"/></svg><span>Instagram: @serralheriavivaz</span></a></li>
+        <li><a href="mailto:serralheriavivaz@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.6 7-4.6V7H5zm14 2.9-7 4.6-7-4.6V17h14V9.9z"/></svg><span>E-mail: serralheriavivaz@gmail.com</span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Avenida+Engenheiro+Queir%C3%B3s+Teles%2C+214%2C+S%C3%A3o+Paulo%2C+05399-030" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Av. Engenheiro Queirós Teles, 214<br>São Paulo, SP, CEP 05399-030</span></a></li>
       </ul>
     </div>
-    <iframe class="mapa" title="Mapa da Serralheria Vivaz" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=Avenida+Engenheiro+Queir%C3%B3s+Teles,+214,+S%C3%A3o+Paulo,+05399-030&output=embed"></iframe>
+    <div>
+      <iframe class="mapa" title="Mapa da Serralheria Vivaz" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Avenida+Engenheiro+Queir%C3%B3s+Teles,+214,+S%C3%A3o+Paulo,+05399-030&output=embed"></iframe>
+      <a class="como-chegar" href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Engenheiro+Queir%C3%B3s+Teles%2C+214%2C+S%C3%A3o+Paulo%2C+05399-030" target="_blank" rel="noopener">Como chegar ↗</a>
+    </div>
   </div>
   <p class="rodape__fim">Serralheria Vivaz · CNPJ 66.994.007/0001-84</p>
 </footer>
 
-<a class="zap" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="zap" href="https://wa.me/5511966474905?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+  <span class="zap__rotulo">Fale conosco no WhatsApp</span>
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 

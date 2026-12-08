@@ -147,6 +147,30 @@ document.querySelectorAll('.card').forEach(c => c.addEventListener('click', e =>
   if (abrir) c.classList.add('aberto');
 }));
 
+// ---------- cabeçalho: azul enquanto está em cima do topo da página, claro depois; menu de 3 linhas no celular
+const topo = document.querySelector('.topo');
+const hero = document.getElementById('inicio');
+const menu = document.getElementById('menu');
+const gaveta = document.getElementById('gaveta');
+const zap = document.querySelector('.zap');
+function tom() {
+  const noTopo = window.scrollY < hero.offsetHeight - topo.offsetHeight;
+  topo.classList.toggle('topo--escuro', noTopo && gaveta.hidden);
+  zap.classList.toggle('zap--so-icone', !noTopo); // o rótulo "Fale conosco no WhatsApp" só aparece no topo da página
+}
+window.addEventListener('scroll', tom, { passive: true });
+window.addEventListener('resize', tom);
+tom();
+function menuAberto(sim) {
+  gaveta.hidden = !sim;
+  menu.setAttribute('aria-expanded', sim);
+  menu.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
+  tom();
+}
+menu.addEventListener('click', () => menuAberto(gaveta.hidden));
+gaveta.addEventListener('click', e => { if (e.target.closest('a')) menuAberto(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !gaveta.hidden) { menuAberto(false); menu.focus(); } });
+
 // ---------- seções que surgem ao rolar
 const secoes = document.querySelectorAll('[data-surge]');
 if (!calmo && 'IntersectionObserver' in window) {
