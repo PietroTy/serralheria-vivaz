@@ -17,6 +17,12 @@ const FOTOS = [
   ['portao-8', 'Portão preto com faixas vazadas'],
   ['portao-4', 'Portão cinza de garagem e portão social'],
   ['portao-5', 'Portão preto em obra'],
+  ['portao-9', 'Portão cinza de garagem com lambris e grade no alto'],
+  ['portao-10', 'Portão cinza com grades horizontais e portão social'],
+  ['portao-11', 'Portão cinza de correr com detalhe em arco'],
+  ['portao-12', 'Portão e grade cinza em casa de esquina'],
+  ['portao-13', 'Portão branco com grades e puxador vertical'],
+  ['portao-14', 'Portão cinza de duas folhas com grade no alto'],
 ];
 
 // ---------- faixa infinita de trabalhos
